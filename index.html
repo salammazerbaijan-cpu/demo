@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Premium bathroom remodeling — walk-in showers, freestanding tubs, custom tile, vanities and full luxury renovations. Crafted to your standard." />
+  <meta name="keywords" content="luxury bathroom remodeling, walk-in shower, freestanding tub, custom tile, vanity, bathroom renovation" />
+  <meta property="og:title" content="DEMO — Luxury Bathroom Remodeling" />
+  <meta property="og:description" content="We don't remodel bathrooms. We reimagine how you begin and end every day." />
+  <meta property="og:type" content="website" />
+  <title>DEMO — Luxury Bathroom Remodeling</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body class="page-loading">
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- =============================================
+       LOADER
+       ============================================= -->
+  <div class="loader" aria-hidden="true" role="presentation">
+    <div class="loader__brand">DEMO<span></span></div>
+    <div class="loader__bar-wrap">
+      <div class="loader__bar"></div>
+    </div>
+    <div class="loader__counter">0%</div>
+  </div>
+
+  <!-- =============================================
+       NAVIGATION
+       ============================================= -->
+  <nav class="nav" id="nav" aria-label="Main Navigation">
+    <a href="#hero" class="nav__brand" aria-label="DEMO Home">DEMO<span aria-hidden="true"></span></a>
+
+    <ul class="nav__links" role="list">
+      <li><a href="#work" class="nav__link">Work</a></li>
+      <li><a href="#services" class="nav__link">Services</a></li>
+      <li><a href="#process" class="nav__link">Process</a></li>
+      <li><a href="#contact" class="nav__link">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn btn--primary nav__cta">
+      <span>Begin Your Project</span>
+    </a>
+
+    <button class="nav__menu-btn" id="nav-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav__mobile" id="nav-mobile" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <a href="#work" class="nav__mobile-link">Work</a>
+    <a href="#services" class="nav__mobile-link">Services</a>
+    <a href="#process" class="nav__mobile-link">Process</a>
+    <a href="#materials" class="nav__mobile-link">Craftsmanship</a>
+    <a href="#contact" class="nav__mobile-link">Begin Your Project</a>
+    <div class="nav__mobile-footer">
+      <p class="t-caption" style="color: rgba(255,255,255,0.3);">© 2025 DEMO — All Rights Reserved</p>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =============================================
+         SECTION 1: HERO
+         ============================================= -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero__bg" aria-hidden="true">
+        <!-- Cinematic looping hero video -->
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/images/hero-poster.webp"
+        >
+          <source src="assets/videos/hero-video.webm" type="video/webm" />
+          <source src="assets/videos/hero-video.mp4" type="video/mp4" />
+          <!-- Fallback image if video is not supported -->
+          <img
+            src="assets/images/hero-poster.webp"
+            alt="Luxury Scandinavian bathroom with freestanding stone bathtub"
+          />
+        </video>
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <div class="hero__eyebrow">
+          <div class="hero__eyebrow-line" aria-hidden="true"></div>
+          <span class="t-caption text-white" style="opacity: 0.7; letter-spacing: 0.25em;">Luxury Bathroom Remodeling</span>
+        </div>
+
+        <h1 class="t-hero hero__title">
+          <span class="line"><span class="line-inner">Where Stone</span></span>
+          <span class="line"><span class="line-inner">Meets <em>Silence.</em></span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__subtitle">
+            Handcrafted bathrooms that transcend renovation — bespoke spaces where materials, light, and form are orchestrated to perfection.
+          </p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--primary">
+              <span>Begin Your Project</span>
+            </a>
+            <a href="#work" class="btn btn--ghost-white">
+              <span>View Our Work</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <span class="t-caption text-white" style="opacity: 0.4; font-size: 0.6rem; writing-mode: vertical-lr;">scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 2: INTRO / MANIFESTO
+         ============================================= -->
+    <section class="intro section-pad--lg" id="about" aria-label="About">
+      <div class="intro__layout">
+      <div class="intro__inner">
+        <div class="intro__label">
+          <div class="divider--accent" aria-hidden="true"></div>
+          <span class="t-caption">Our Philosophy</span>
+        </div>
+
+        <p class="intro__text" aria-label="Our philosophy statement">
+          <span class="word"><span class="word-inner">We</span></span>
+          <span class="word"><span class="word-inner">&nbsp;don't</span></span>
+          <span class="word"><span class="word-inner">&nbsp;remodel</span></span>
+          <span class="word"><span class="word-inner">&nbsp;bathrooms.</span></span>
+          <span class="word"><span class="word-inner">&nbsp;We</span></span>
+          <span class="word"><span class="word-inner">&nbsp;reimagine</span></span>
+          <span class="word"><span class="word-inner">&nbsp;how</span></span>
+          <span class="word"><span class="word-inner">&nbsp;you</span></span>
+          <span class="word"><span class="word-inner">&nbsp;begin</span></span>
+          <span class="word"><span class="word-inner">&nbsp;and</span></span>
+          <span class="word"><span class="word-inner">&nbsp;end</span></span>
+          <span class="word"><span class="word-inner">&nbsp;every</span></span>
+          <span class="word"><span class="word-inner">&nbsp;day.</span></span>
+          <br/>
+          <span class="word"><span class="word-inner">Every</span></span>
+          <span class="word"><span class="word-inner">&nbsp;tile</span></span>
+          <span class="word"><span class="word-inner">&nbsp;placed,</span></span>
+          <span class="word"><span class="word-inner">&nbsp;every</span></span>
+          <span class="word"><span class="word-inner">&nbsp;fixture</span></span>
+          <span class="word"><span class="word-inner">&nbsp;chosen,</span></span>
+          <span class="word"><span class="word-inner">&nbsp;every</span></span>
+          <span class="word"><span class="word-inner">&nbsp;surface</span></span>
+          <span class="word"><span class="word-inner">&nbsp;finished</span></span>
+          <span class="word"><span class="word-inner">&nbsp;—</span></span>
+          <span class="word"><span class="word-inner">&nbsp;deliberate,</span></span>
+          <span class="word"><span class="word-inner">&nbsp;refined,</span></span>
+          <span class="word"><span class="word-inner">&nbsp;enduring.</span></span>
+        </p>
+
+        <div class="intro__stats">
+          <div class="intro__stat">
+            <span class="intro__stat-number" data-target="350" data-suffix="+" aria-label="350+ projects completed">0+</span>
+            <span class="intro__stat-label">Projects Completed</span>
+          </div>
+          <div class="intro__stat">
+            <span class="intro__stat-number" data-target="14" data-suffix=" Yrs" aria-label="14 years of experience">0</span>
+            <span class="intro__stat-label">Years of Experience</span>
+          </div>
+          <div class="intro__stat">
+            <span class="intro__stat-number" data-target="98" data-suffix="%" aria-label="98% client satisfaction">0%</span>
+            <span class="intro__stat-label">Client Satisfaction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accent image column — right side -->
+      <div class="intro__accent-img" aria-hidden="true">
+        <div class="intro__accent-img-inner">
+          <img
+            src="assets/images/detail-shower-niche.webp"
+            alt="Illuminated luxury shower niche detail"
+            loading="lazy"
+          />
+          <div class="intro__accent-caption">
+            <span class="t-caption">Detail — Shower Niche</span>
+          </div>
+        </div>
+      </div>
+
+      </div><!-- /intro__layout -->
+    </section>
+
+    <!-- =============================================
+         SECTION 3: SERVICES
+         ============================================= -->
+    <section class="services section-pad--lg" id="services" aria-label="Services">
+      <div class="container">
+        <header class="services__header">
+          <div>
+            <div class="intro__label" style="margin-bottom: 1.5rem;">
+              <div class="divider--accent" aria-hidden="true"></div>
+              <span class="t-caption">What We Do</span>
+            </div>
+            <h2 class="t-section">Our Services</h2>
+          </div>
+          <div class="services__header-right">
+            <p class="t-lead" style="max-width: 38ch;">
+              Every project begins with listening. We design and build bathrooms that reflect who you are — not what's trending.
+            </p>
+          </div>
+        </header>
+
+        <div class="services__grid" role="list">
+
+          <!-- Service 1 -->
+          <article class="service-card" role="listitem" id="service-shower">
+            <div class="service-card__inner">
+              <p class="service-card__num">01</p>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12h16M4 12c0-4.4 3.6-8 8-8M20 12c0 4.4-3.6 8-8 8M12 4v16"/>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Walk-In<br/>Showers</h3>
+              <p class="service-card__desc">Custom-designed frameless walk-in showers with premium stone, tile, and brushed metal hardware — your personal sanctuary.</p>
+              <a href="#contact" class="service-card__link" aria-label="Learn about Walk-In Showers">
+                <span class="service-card__link-line" aria-hidden="true"></span>
+                Explore
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card" role="listitem" id="service-bathtub">
+            <div class="service-card__inner">
+              <p class="service-card__num">02</p>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 18h20M6 18V9a6 6 0 0112 0v9"/>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Freestanding<br/>Bathtubs</h3>
+              <p class="service-card__desc">Sculptural soaking tubs in stone resin, cast iron, or composite — the centerpiece of any luxury bathroom.</p>
+              <a href="#contact" class="service-card__link" aria-label="Learn about Freestanding Bathtubs">
+                <span class="service-card__link-line" aria-hidden="true"></span>
+                Explore
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="service-card" role="listitem" id="service-conversion">
+            <div class="service-card__inner">
+              <p class="service-card__num">03</p>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 16l-4-4 4-4M17 8l4 4-4 4M14 4l-4 16"/>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Tub-to-Shower<br/>Conversion</h3>
+              <p class="service-card__desc">Transform dated tub alcoves into expansive, curbless shower spaces with clean lines and elevated materials.</p>
+              <a href="#contact" class="service-card__link" aria-label="Learn about Tub-to-Shower Conversion">
+                <span class="service-card__link-line" aria-hidden="true"></span>
+                Explore
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="service-card" role="listitem" id="service-tile">
+            <div class="service-card__inner">
+              <p class="service-card__num">04</p>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Custom Tile<br/>&amp; Stone</h3>
+              <p class="service-card__desc">Large-format marble, travertine, and book-matched porcelain — installed with master craftsman precision.</p>
+              <a href="#contact" class="service-card__link" aria-label="Learn about Custom Tile and Stone">
+                <span class="service-card__link-line" aria-hidden="true"></span>
+                Explore
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="service-card" role="listitem" id="service-vanity">
+            <div class="service-card__inner">
+              <p class="service-card__num">05</p>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Vanities &amp;<br/>Cabinetry</h3>
+              <p class="service-card__desc">Bespoke floating vanities in walnut, oak, and lacquered finishes. Every drawer, every handle, intentionally chosen.</p>
+              <a href="#contact" class="service-card__link" aria-label="Learn about Vanities and Cabinetry">
+                <span class="service-card__link-line" aria-hidden="true"></span>
+                Explore
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="service-card" role="listitem" id="service-accessibility">
+            <div class="service-card__inner">
+              <p class="service-card__num">06</p>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+                </svg>
+              </div>
+              <h3 class="service-card__title">Accessibility<br/>Remodeling</h3>
+              <p class="service-card__desc">Thoughtfully designed barrier-free bathrooms where safety and luxury coexist — curbless showers, grab bars, wider openings.</p>
+              <a href="#contact" class="service-card__link" aria-label="Learn about Accessibility Remodeling">
+                <span class="service-card__link-line" aria-hidden="true"></span>
+                Explore
+              </a>
+            </div>
+          </article>
+
+          <!-- Feature Card — Full Width -->
+          <article class="service-card service-card--feature" role="listitem" id="service-full-reno">
+            <!-- Faucet detail image fills the right side -->
+            <div class="service-card__feature-img" aria-hidden="true">
+              <img src="assets/images/detail-faucet.webp" alt="Matte black faucet detail" loading="lazy" />
+            </div>
+            <div class="service-card__inner">
+              <p class="service-card__num">07</p>
+              <h3 class="service-card__title">Full Luxury<br/>Renovation</h3>
+              <p class="service-card__desc" style="max-height: none; opacity: 1;">Complete top-to-bottom transformation — plumbing, electrical, tile, fixtures, cabinetry, and lighting. One team, one vision, zero compromise.</p>
+            </div>
+            <div>
+              <a href="#contact" class="btn btn--primary">
+                <span>Start Your Renovation</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 4: FEATURED WORK
+         ============================================= -->
+    <section class="work section-pad--lg" id="work" aria-label="Featured Work">
+      <div class="work__header">
+        <div>
+          <div class="intro__label" style="margin-bottom: 1.5rem;">
+            <div class="divider--accent" aria-hidden="true"></div>
+            <span class="t-caption">Selected Projects</span>
+          </div>
+          <h2 class="t-section">Featured Work</h2>
+        </div>
+        <div class="work__scroll-hint" aria-label="Drag to scroll">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          Drag to explore
+        </div>
+      </div>
+
+      <div class="work__track-outer" role="region" aria-label="Project gallery">
+        <div class="work__track" role="list">
+
+          <article class="work-card" role="listitem" id="project-shower">
+            <div class="work-card__img-wrap">
+              <img
+                src="assets/images/project-shower.webp"
+                alt="Luxury marble walk-in shower with rainfall showerhead"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-card__overlay" aria-hidden="true"></div>
+            <div class="work-card__info">
+              <p class="work-card__num">Project 01</p>
+              <h3 class="work-card__title">The Marble<br/>Sanctuary</h3>
+              <span class="work-card__tag">Walk-In Shower</span>
+            </div>
+          </article>
+
+          <article class="work-card" role="listitem" id="project-bathtub">
+            <div class="work-card__img-wrap">
+              <img
+                src="assets/images/project-bathtub.webp"
+                alt="Freestanding white soaking bathtub in Scandinavian bathroom"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-card__overlay" aria-hidden="true"></div>
+            <div class="work-card__info">
+              <p class="work-card__num">Project 02</p>
+              <h3 class="work-card__title">Nordic<br/>Retreat</h3>
+              <span class="work-card__tag">Full Renovation</span>
+            </div>
+          </article>
+
+          <article class="work-card" role="listitem" id="project-vanity">
+            <div class="work-card__img-wrap">
+              <img
+                src="assets/images/project-vanity.webp"
+                alt="Custom walnut floating vanity with backlit mirror"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-card__overlay" aria-hidden="true"></div>
+            <div class="work-card__info">
+              <p class="work-card__num">Project 03</p>
+              <h3 class="work-card__title">Walnut &amp;<br/>White</h3>
+              <span class="work-card__tag">Custom Vanity</span>
+            </div>
+          </article>
+
+          <article class="work-card" role="listitem" id="project-wetroom">
+            <div class="work-card__img-wrap">
+              <img
+                src="assets/images/project-wetroom.webp"
+                alt="Modern luxury dark stone wet room with linear drain"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-card__overlay" aria-hidden="true"></div>
+            <div class="work-card__info">
+              <p class="work-card__num">Project 04</p>
+              <h3 class="work-card__title">Stone<br/>Wet Room</h3>
+              <span class="work-card__tag">Wet Room · Tile</span>
+            </div>
+          </article>
+
+          <!-- Project 05 — Accessibility -->
+          <article class="work-card" role="listitem" id="project-accessibility">
+            <div class="work-card__img-wrap">
+              <img
+                src="assets/images/project-accessibility.webp"
+                alt="Luxury accessible bathroom with curbless shower and teak bench"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-card__overlay" aria-hidden="true"></div>
+            <div class="work-card__info">
+              <p class="work-card__num">Project 05</p>
+              <h3 class="work-card__title">Elevated<br/>Access</h3>
+              <span class="work-card__tag">Accessibility · Bespoke</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 5: PROCESS
+         ============================================= -->
+    <section class="process section-pad--lg" id="process" aria-label="Our Process">
+      <div class="container">
+        <header class="process__header">
+          <div class="intro__label" style="margin-bottom: 1.5rem;">
+            <div class="divider--accent" aria-hidden="true"></div>
+            <span class="t-caption">How We Work</span>
+          </div>
+          <h2 class="t-section" style="max-width: 12ch;">Four Steps to Your Perfect Bathroom</h2>
+        </header>
+
+        <div class="process__steps" role="list">
+          <div class="process__line" aria-hidden="true">
+            <div class="process__line-fill"></div>
+          </div>
+
+          <div class="process-step" role="listitem" id="step-1">
+            <div class="process-step__dot" aria-hidden="true">
+              <div class="process-step__dot-inner"></div>
+            </div>
+            <div class="process-step__content">
+              <p class="process-step__num">Step 01</p>
+              <h3 class="process-step__title">Discovery &amp; Vision</h3>
+              <p class="process-step__desc">We begin with a thorough in-home consultation. We listen to your lifestyle, your aesthetic preferences, your practical needs — and start to imagine a space that's entirely yours.</p>
+              <div class="process-step__detail">
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">Free</span>
+                  <span class="process-step__detail-key">Consultation</span>
+                </div>
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">1–2 hrs</span>
+                  <span class="process-step__detail-key">Duration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step" role="listitem" id="step-2">
+            <div class="process-step__dot" aria-hidden="true">
+              <div class="process-step__dot-inner"></div>
+            </div>
+            <div class="process-step__content">
+              <p class="process-step__num">Step 02</p>
+              <h3 class="process-step__title">Design &amp; Material Selection</h3>
+              <p class="process-step__desc">Our design team crafts detailed 3D renderings and curates a material palette — tiles, fixtures, finishes — sourced from the finest suppliers. You approve every detail before a single tool is picked up.</p>
+              <!-- Material samples visual -->
+              <div class="process-step__img">
+                <img
+                  src="assets/images/detail-materials-spread.webp"
+                  alt="Luxury material sample spread with tile, wood, and hardware chips"
+                  loading="lazy"
+                />
+              </div>
+              <div class="process-step__detail">
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">3D</span>
+                  <span class="process-step__detail-key">Renderings Included</span>
+                </div>
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">1–2 Wks</span>
+                  <span class="process-step__detail-key">Design Phase</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step" role="listitem" id="step-3">
+            <div class="process-step__dot" aria-hidden="true">
+              <div class="process-step__dot-inner"></div>
+            </div>
+            <div class="process-step__content">
+              <p class="process-step__num">Step 03</p>
+              <h3 class="process-step__title">Expert Installation</h3>
+              <p class="process-step__desc">Our master craftsmen handle every phase — demolition, waterproofing, plumbing, tiling, cabinetry, and final detailing. We work clean, on schedule, and to tolerances that most contractors don't even measure.</p>
+              <div class="process-step__detail">
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">7–21</span>
+                  <span class="process-step__detail-key">Day Install Window</span>
+                </div>
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">Daily</span>
+                  <span class="process-step__detail-key">Progress Updates</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="process-step" role="listitem" id="step-4">
+            <div class="process-step__dot" aria-hidden="true">
+              <div class="process-step__dot-inner"></div>
+            </div>
+            <div class="process-step__content">
+              <p class="process-step__num">Step 04</p>
+              <h3 class="process-step__title">Reveal &amp; Warranty</h3>
+              <p class="process-step__desc">Your bathroom is revealed in a formal walkthrough. We review every detail together. Every project is backed by our craftsmanship warranty — because our relationship doesn't end at handover.</p>
+              <div class="process-step__detail">
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">5-Year</span>
+                  <span class="process-step__detail-key">Craftsmanship Warranty</span>
+                </div>
+                <div class="process-step__detail-item">
+                  <span class="process-step__detail-val">Lifetime</span>
+                  <span class="process-step__detail-key">Client Support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 6: MATERIALS & CRAFTSMANSHIP
+         ============================================= -->
+    <section class="materials section-pad--lg" id="materials" aria-label="Materials and Craftsmanship">
+      <div class="container">
+        <div class="materials__grid">
+
+          <div class="materials__img-col">
+            <!-- Stone loop video plays as ambient accent; image fallback for mobile -->
+            <video
+              class="materials__video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/images/stone-loop-poster.webp"
+            >
+              <source src="assets/videos/stone-loop.webm" type="video/webm" />
+              <source src="assets/videos/stone-loop.mp4" type="video/mp4" />
+              <img
+                src="assets/images/materials-stone.webp"
+                alt="Close-up of travertine stone tile with water droplets"
+                loading="lazy"
+              />
+            </video>
+            <div class="materials__img-badge" aria-label="Premium Materials">
+              <span class="materials__img-badge-text">Premium<br/>Materials<br/>Only</span>
+            </div>
+          </div>
+
+          <div class="materials__text-col">
+            <div class="intro__label materials__overline">
+              <div class="divider--accent" aria-hidden="true"></div>
+              <span class="t-caption">Craftsmanship</span>
+            </div>
+
+            <h2 class="t-section materials__title">The Right<br/>Material<br/>Changes<br/>Everything.</h2>
+
+            <p class="t-lead materials__body">
+              We source our materials from the finest quarries and manufacturers in Italy, Spain, and Scandinavia. No substitutions. No shortcuts. Only what belongs.
+            </p>
+
+            <ul class="materials__list" role="list" aria-label="Available materials">
+              <li class="materials__list-item">
+                <span class="materials__list-name">Calacatta Marble</span>
+                <span class="materials__list-tag">Italian · Premium</span>
+              </li>
+              <li class="materials__list-item">
+                <span class="materials__list-name">Roman Travertine</span>
+                <span class="materials__list-tag">Natural Stone</span>
+              </li>
+              <li class="materials__list-item">
+                <span class="materials__list-name">Honed Limestone</span>
+                <span class="materials__list-tag">Matte Finish</span>
+              </li>
+              <li class="materials__list-item">
+                <span class="materials__list-name">Walnut &amp; White Oak</span>
+                <span class="materials__list-tag">Certified Wood</span>
+              </li>
+              <li class="materials__list-item">
+                <span class="materials__list-name">Brushed Brass · Matte Black</span>
+                <span class="materials__list-tag">Hardware</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Marquee -->
+      <div class="materials__marquee" aria-hidden="true">
+        <div class="materials__marquee-track">
+          <span class="materials__marquee-item">Calacatta Marble</span>
+          <span class="materials__marquee-item">Roman Travertine</span>
+          <span class="materials__marquee-item">Honed Limestone</span>
+          <span class="materials__marquee-item">Carrara White</span>
+          <span class="materials__marquee-item">Tadelakt Plaster</span>
+          <span class="materials__marquee-item">Book-Match Porcelain</span>
+          <span class="materials__marquee-item">Walnut Wood</span>
+          <span class="materials__marquee-item">Brushed Nickel</span>
+          <span class="materials__marquee-item">Matte Black Hardware</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="materials__marquee-item">Calacatta Marble</span>
+          <span class="materials__marquee-item">Roman Travertine</span>
+          <span class="materials__marquee-item">Honed Limestone</span>
+          <span class="materials__marquee-item">Carrara White</span>
+          <span class="materials__marquee-item">Tadelakt Plaster</span>
+          <span class="materials__marquee-item">Book-Match Porcelain</span>
+          <span class="materials__marquee-item">Walnut Wood</span>
+          <span class="materials__marquee-item">Brushed Nickel</span>
+          <span class="materials__marquee-item">Matte Black Hardware</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 7: TESTIMONIALS
+         ============================================= -->
+    <section class="testimonials section-pad--lg" id="testimonials" aria-label="Client Testimonials">
+      <div class="grain-overlay" aria-hidden="true"></div>
+
+      <div class="testimonials__inner">
+        <div class="testimonials__label">
+          <div class="intro__label" style="justify-content: center; margin-bottom: 0;">
+            <div class="divider--accent" aria-hidden="true"></div>
+            <span class="t-caption" style="color: var(--stone-400);">Client Stories</span>
+            <div class="divider--accent" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Slide 1 -->
+        <div class="testimonial-slide active" role="group" aria-label="Testimonial 1 of 3">
+          <div class="testimonial__quote-mark" aria-hidden="true">"</div>
+          <blockquote>
+            <p class="testimonial__text">
+              "They transformed our dated ensuite into something I'd see in an architecture magazine. The attention to detail is extraordinary — every grout line, every fixture, perfectly placed."
+            </p>
+          </blockquote>
+          <div class="testimonial__author">
+            <span class="testimonial__author-name">Alexandra M.</span>
+            <span class="testimonial__author-info">Full Master Bath Renovation · Brooklyn, NY</span>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="testimonial-slide" role="group" aria-label="Testimonial 2 of 3">
+          <div class="testimonial__quote-mark" aria-hidden="true">"</div>
+          <blockquote>
+            <p class="testimonial__text">
+              "The process was seamless from start to finish. They kept us informed daily, finished on time, and the result is a bathroom that genuinely feels like a five-star hotel."
+            </p>
+          </blockquote>
+          <div class="testimonial__author">
+            <span class="testimonial__author-name">James &amp; Sarah K.</span>
+            <span class="testimonial__author-info">Tub-to-Shower Conversion · Greenwich, CT</span>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="testimonial-slide" role="group" aria-label="Testimonial 3 of 3">
+          <div class="testimonial__quote-mark" aria-hidden="true">"</div>
+          <blockquote>
+            <p class="testimonial__text">
+              "We asked for something timeless. What they delivered was timeless and profound. Our morning routine is now the best part of our day."
+            </p>
+          </blockquote>
+          <div class="testimonial__author">
+            <span class="testimonial__author-name">David R.</span>
+            <span class="testimonial__author-info">Luxury Walk-In Shower · Manhattan, NY</span>
+          </div>
+        </div>
+
+        <div class="testimonials__dots" role="tablist" aria-label="Testimonial navigation">
+          <button class="testimonial-dot active" role="tab" aria-selected="true" aria-label="Testimonial 1" id="dot-1"></button>
+          <button class="testimonial-dot" role="tab" aria-selected="false" aria-label="Testimonial 2" id="dot-2"></button>
+          <button class="testimonial-dot" role="tab" aria-selected="false" aria-label="Testimonial 3" id="dot-3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 8: FAQ
+         ============================================= -->
+    <section class="faq section-pad--lg" id="faq" aria-label="Frequently Asked Questions">
+      <div class="container">
+        <div class="faq__grid">
+
+          <div class="faq__sidebar">
+            <div class="intro__label" style="margin-bottom: 1.5rem;">
+              <div class="divider--accent" aria-hidden="true"></div>
+              <span class="t-caption">FAQ</span>
+            </div>
+            <h2 class="t-section">Questions<br/>Answered.</h2>
+            <p class="t-lead faq__sidebar-body">
+              Honest answers to the questions we hear most. Have something specific in mind? We'd love to talk.
+            </p>
+            <a href="#contact" class="btn btn--primary">
+              <span>Ask Us Anything</span>
+            </a>
+          </div>
+
+          <div class="faq__items" role="list">
+
+            <div class="faq-item" role="listitem" id="faq-1">
+              <div class="faq-item__header" role="button" aria-expanded="false" aria-controls="faq-answer-1" tabindex="0">
+                <h3 class="faq-item__question">How long does a typical bathroom remodel take?</h3>
+                <div class="faq-item__toggle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-item__answer" id="faq-answer-1" role="region">
+                <p class="faq-item__answer-inner">Most projects range from 7 to 21 business days depending on scope. A single shower conversion may take one week; a full luxury master bath renovation typically takes two to three weeks. We provide a detailed project timeline before work begins and give you daily progress updates throughout.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" role="listitem" id="faq-2">
+              <div class="faq-item__header" role="button" aria-expanded="false" aria-controls="faq-answer-2" tabindex="0">
+                <h3 class="faq-item__question">What does a luxury bathroom remodel cost?</h3>
+                <div class="faq-item__toggle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-item__answer" id="faq-answer-2" role="region">
+                <p class="faq-item__answer-inner">Every project is unique. Entry-level luxury conversions typically begin around $15,000. Full master bath renovations with premium stone and custom cabinetry range from $35,000 to $100,000+. We provide transparent, itemized quotes — no surprises, no hidden fees.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" role="listitem" id="faq-3">
+              <div class="faq-item__header" role="button" aria-expanded="false" aria-controls="faq-answer-3" tabindex="0">
+                <h3 class="faq-item__question">Do I need to move out during the renovation?</h3>
+                <div class="faq-item__toggle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-item__answer" id="faq-answer-3" role="region">
+                <p class="faq-item__answer-inner">For most projects you can remain at home. We seal off the work area, use professional dust containment systems, and operate during agreed-upon hours. If you have only one bathroom, we'll plan the project to minimize disruption and can often maintain access during non-working hours.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" role="listitem" id="faq-4">
+              <div class="faq-item__header" role="button" aria-expanded="false" aria-controls="faq-answer-4" tabindex="0">
+                <h3 class="faq-item__question">Can I supply my own materials or fixtures?</h3>
+                <div class="faq-item__toggle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-item__answer" id="faq-answer-4" role="region">
+                <p class="faq-item__answer-inner">Yes, in select cases. We're happy to install client-supplied fixtures if they meet our quality standards. However, we strongly recommend using our sourcing network — we have preferred pricing with premier suppliers and can ensure material compatibility, availability, and quality control throughout.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" role="listitem" id="faq-5">
+              <div class="faq-item__header" role="button" aria-expanded="false" aria-controls="faq-answer-5" tabindex="0">
+                <h3 class="faq-item__question">What warranty do you offer?</h3>
+                <div class="faq-item__toggle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-item__answer" id="faq-answer-5" role="region">
+                <p class="faq-item__answer-inner">All DEMO projects come with a 5-year craftsmanship warranty covering installation, waterproofing, tile work, and cabinetry. Fixtures and materials carry their own manufacturer warranties, which we register on your behalf. We stand behind our work — unconditionally.</p>
+              </div>
+            </div>
+
+            <div class="faq-item" role="listitem" id="faq-6">
+              <div class="faq-item__header" role="button" aria-expanded="false" aria-controls="faq-answer-6" tabindex="0">
+                <h3 class="faq-item__question">Do you handle permits and inspections?</h3>
+                <div class="faq-item__toggle" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="faq-item__answer" id="faq-answer-6" role="region">
+                <p class="faq-item__answer-inner">Absolutely. We manage all necessary permits, inspections, and code compliance requirements. As a fully licensed and insured contractor, we handle the bureaucracy so you don't have to. Your project is built right, built safely, and built to last.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SECTION 9: CTA BANNER
+         ============================================= -->
+    <section class="cta-banner" id="contact" aria-label="Start Your Project">
+      <div class="cta-banner__bg" aria-hidden="true">
+        <!-- Cinematic looping CTA video -->
+        <video
+          class="cta-banner__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/images/cta-poster.webp"
+        >
+          <source src="assets/videos/cta-video.webm" type="video/webm" />
+          <source src="assets/videos/cta-video.mp4" type="video/mp4" />
+          <img
+            src="assets/images/cta-poster.webp"
+            alt="Luxury master bathroom with double vanity and walk-in shower"
+            loading="lazy"
+          />
+        </video>
+      </div>
+      <div class="cta-banner__overlay" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="cta-banner__content">
+          <div class="cta-banner__eyebrow">
+            <div class="intro__label" style="margin-bottom: 0;">
+              <div class="divider--accent" aria-hidden="true"></div>
+              <span class="t-caption text-white" style="opacity: 0.7;">Ready to Begin?</span>
+            </div>
+          </div>
+
+          <h2 class="t-display cta-banner__title">
+            Your Dream<br/>Bathroom<br/>Awaits.
+          </h2>
+
+          <p class="cta-banner__subtitle">
+            Every great bathroom starts with a conversation. Tell us about your vision, your space, your timeline — and we'll take it from there. No pressure, no obligation.
+          </p>
+
+          <div class="cta-banner__actions">
+            <a href="mailto:hello@demo-design.com" class="btn btn--primary">
+              <span>Schedule a Free Consultation</span>
+            </a>
+            <a href="tel:+10000000000" class="btn btn--ghost-white">
+              <span>Call [Your Number]</span>
+            </a>
+          </div>
+
+          <div class="cta-banner__note">
+            Free consultation · No commitment · Serving [Your Area]
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer class="footer" id="footer" aria-label="Site Footer">
+    <div class="container">
+      <div class="footer__top">
+
+        <div>
+          <div class="footer__brand" aria-label="DEMO">DEMO<span aria-hidden="true"></span></div>
+          <p class="footer__tagline">
+            Luxury bathroom remodeling for those who believe that how a space feels is just as important as how it looks.
+          </p>
+          <div class="footer__social" aria-label="Social Media Links">
+            <!-- Instagram -->
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <!-- Houzz -->
+            <a href="#" class="footer__social-link" aria-label="Houzz">
+              <svg viewBox="0 0 24 24"><path d="M12 2L4 8v14h6v-6h4v6h6V8L12 2z"/></svg>
+            </a>
+            <!-- Pinterest -->
+            <a href="#" class="footer__social-link" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.57 2.25-.87 3.5-.25 1.04.52 1.89 1.54 1.89 1.85 0 3.09-2.37 3.09-5.18 0-2.15-1.45-3.75-4.08-3.75-2.97 0-4.8 2.22-4.8 4.68 0 .85.25 1.45.64 1.91.18.21.2.3.13.55-.06.21-.19.73-.25.93-.08.29-.32.4-.59.29-1.64-.67-2.41-2.47-2.41-4.49 0-3.33 2.82-7.33 8.41-7.33 4.5 0 7.48 3.26 7.48 6.77 0 4.63-2.58 8.09-6.36 8.09-1.27 0-2.46-.68-2.87-1.45l-.8 3.07c-.27 1.04-.97 2.28-1.47 3.07C10.65 22 11.3 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Services</p>
+          <a href="#service-shower" class="footer__link">Walk-In Showers</a>
+          <a href="#service-bathtub" class="footer__link">Freestanding Bathtubs</a>
+          <a href="#service-conversion" class="footer__link">Tub-to-Shower Conversion</a>
+          <a href="#service-tile" class="footer__link">Custom Tile &amp; Stone</a>
+          <a href="#service-vanity" class="footer__link">Vanities &amp; Cabinetry</a>
+          <a href="#service-accessibility" class="footer__link">Accessibility Remodeling</a>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Company</p>
+          <a href="#about" class="footer__link">About</a>
+          <a href="#work" class="footer__link">Our Work</a>
+          <a href="#process" class="footer__link">Our Process</a>
+          <a href="#testimonials" class="footer__link">Client Stories</a>
+          <a href="#faq" class="footer__link">FAQ</a>
+        </div>
+
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <p class="footer__contact-item">[Your Phone Number]</p>
+          <p class="footer__contact-item">[Your Email Address]</p>
+          <p class="footer__contact-item">[Your Service Area]</p>
+          <p class="footer__contact-item" style="margin-top: 1rem; font-size: 0.75rem;">
+            Mon–Fri, 8am–6pm<br/>Sat by appointment
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 DEMO Luxury Remodeling. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="#" class="footer__bottom-link">Privacy Policy</a>
+          <a href="#" class="footer__bottom-link">Terms of Service</a>
+          <a href="#" class="footer__bottom-link">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+
+</body>
+</html>

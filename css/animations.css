@@ -1,0 +1,248 @@
+/* =============================================
+   ANIMATIONS.CSS — Keyframes & Motion Utilities
+   ============================================= */
+
+/* Loading state */
+.page-loading {
+  overflow: hidden;
+}
+
+/* Loader */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--matte-black);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.loader__brand {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  opacity: 0;
+  animation: loaderBrandFade 0.6s 0.2s var(--ease-out-expo) forwards;
+}
+
+.loader__brand span {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-left: 3px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+
+@keyframes loaderBrandFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.loader__bar-wrap {
+  width: 180px;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.loader__bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  width: 0%;
+  animation: loaderBar 1.4s 0.5s var(--ease-out-expo) forwards;
+}
+
+@keyframes loaderBar {
+  0%   { width: 0%; }
+  60%  { width: 75%; }
+  100% { width: 100%; }
+}
+
+.loader__counter {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Page transition */
+.loader.exit {
+  animation: loaderExit 0.8s 0.2s var(--ease-in-out-quart) forwards;
+}
+
+@keyframes loaderExit {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+/* =============================================
+   SPLITTING — text word-by-word
+   ============================================= */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.split-word .split-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+/* =============================================
+   HOVER MAGNETIC
+   ============================================= */
+.magnetic {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+/* =============================================
+   PARALLAX IMAGE
+   ============================================= */
+.parallax-img-wrap {
+  overflow: hidden;
+}
+
+.parallax-img-wrap img {
+  will-change: transform;
+  transform: scale(1.1);
+}
+
+/* =============================================
+   STAGGER GROUPS
+   ============================================= */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* =============================================
+   COUNTER ANIMATION
+   ============================================= */
+.count-up {
+  display: inline-block;
+}
+
+/* =============================================
+   SCROLL PROGRESS BAR
+   ============================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), var(--charcoal));
+  z-index: calc(var(--z-nav) + 1);
+  width: 0%;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* =============================================
+   ANIMATED UNDERLINE
+   ============================================= */
+.underline-anim {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.4s var(--ease-out-expo);
+}
+
+.underline-anim:hover {
+  background-size: 100% 1px;
+}
+
+/* =============================================
+   IMAGE REVEAL CLIP
+   ============================================= */
+.img-reveal {
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.img-reveal.revealed {
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path 1.2s var(--ease-out-expo);
+}
+
+/* =============================================
+   FLOATING BADGE (rotate)
+   ============================================= */
+.rotate-badge {
+  animation: rotateBadge 12s linear infinite;
+}
+
+@keyframes rotateBadge {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* =============================================
+   GRAIN OVERLAY (static noise texture)
+   ============================================= */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* =============================================
+   WORD REVEAL
+   ============================================= */
+@keyframes wordReveal {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
+/* =============================================
+   FADE SLIDE
+   ============================================= */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =============================================
+   HOVER LIFT
+   ============================================= */
+.hover-lift {
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}

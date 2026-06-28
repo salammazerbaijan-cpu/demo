@@ -1,0 +1,356 @@
+/* =============================================
+   MAIN.CSS — Design System & Base Styles
+   ============================================= */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap');
+
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+  /* Colors */
+  --white: #FFFFFF;
+  --stone-50: #FAFAF9;
+  --stone-100: #F5F4F2;
+  --stone-200: #EAE8E4;
+  --stone-300: #C9C5BC;
+  --stone-400: #A89880;
+  --graphite: #5C5854;
+  --charcoal: #2C2B29;
+  --matte-black: #141412;
+  --accent: #A89880;
+  --accent-light: #D4C4B0;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  --space-2xl: 12rem;
+  --space-3xl: 16rem;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-2xl: 3rem;
+  --text-3xl: 4.5rem;
+  --text-4xl: 6rem;
+  --text-5xl: 8rem;
+  --text-hero: clamp(3.5rem, 8vw, 9rem);
+  --text-display: clamp(2.5rem, 5vw, 5.5rem);
+  --text-section: clamp(2rem, 4vw, 4rem);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 700ms;
+  --duration-xslow: 1200ms;
+
+  /* Borders */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Z-index */
+  --z-below: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-nav: 100;
+  --z-cursor: 9999;
+}
+
+/* =============================================
+   RESET
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: var(--charcoal);
+  background-color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  cursor: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--stone-100); }
+::-webkit-scrollbar-thumb { background: var(--stone-400); border-radius: var(--radius-full); }
+
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { border: none; background: none; cursor: pointer; font: inherit; }
+ul, ol { list-style: none; }
+
+/* =============================================
+   TYPOGRAPHY SYSTEM
+   ============================================= */
+
+.font-serif { font-family: var(--font-serif); }
+.font-sans  { font-family: var(--font-sans); }
+.font-mono  { font-family: var(--font-mono); }
+
+.t-hero {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.t-display {
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.t-section {
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.t-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--graphite);
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.t-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   LAYOUT UTILITIES
+   ============================================= */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 6rem);
+}
+
+.container--narrow {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+}
+
+.section-pad {
+  padding: var(--space-xl) 0;
+}
+
+.section-pad--lg {
+  padding: var(--space-2xl) 0;
+}
+
+/* =============================================
+   COLOR UTILITIES
+   ============================================= */
+.bg-white   { background-color: var(--white); }
+.bg-stone   { background-color: var(--stone-100); }
+.bg-dark    { background-color: var(--matte-black); }
+.text-white { color: var(--white); }
+.text-stone { color: var(--stone-300); }
+.text-accent { color: var(--accent); }
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 2.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  transition: all var(--duration-base) var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--matte-black);
+  color: var(--white);
+  border: 1.5px solid var(--matte-black);
+}
+
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--charcoal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+  border-radius: inherit;
+}
+
+.btn--primary:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn--primary span { position: relative; z-index: 1; }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1.5px solid var(--stone-300);
+}
+
+.btn--ghost:hover {
+  border-color: var(--charcoal);
+  background: var(--stone-100);
+}
+
+.btn--ghost-white {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+
+.btn--ghost-white:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.1);
+}
+
+.btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  transition: gap var(--duration-base) var(--ease-out-expo);
+}
+
+.btn-arrow:hover { gap: 1rem; }
+
+.btn-arrow svg {
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.btn-arrow:hover svg { transform: translateX(4px); }
+
+/* =============================================
+   DIVIDERS
+   ============================================= */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--stone-200);
+}
+
+.divider--accent {
+  width: 3rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* =============================================
+   REVEAL ANIMATION CLASSES (GSAP hooks)
+   ============================================= */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* =============================================
+   MEDIA QUERIES
+   ============================================= */
+@media (max-width: 768px) {
+  :root {
+    --text-hero: clamp(3rem, 12vw, 5rem);
+    --text-display: clamp(2rem, 8vw, 3.5rem);
+    --text-section: clamp(1.8rem, 7vw, 3rem);
+  }
+
+  .section-pad { padding: var(--space-lg) 0; }
+  .section-pad--lg { padding: var(--space-xl) 0; }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-hero: clamp(2.5rem, 13vw, 4rem);
+  }
+}
